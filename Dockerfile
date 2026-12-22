@@ -1,12 +1,12 @@
-FROM ruby:alpine3.13
+FROM ruby:3.3-alpine
 
 ENV FUNCTION_DIR="/function"
 RUN mkdir ${FUNCTION_DIR}
 COPY Gemfile Gemfile.lock ${FUNCTION_DIR}
 WORKDIR ${FUNCTION_DIR}
-RUN apk add ruby-dev alpine-sdk\
+RUN apk add --no-cache bash && apk add --no-cache --virtual .build-deps alpine-sdk cmake linux-headers\
   && bundle install\
-  && apk del ruby-dev alpine-sdk
+  && apk del .build-deps
 ENTRYPOINT ["bash"]
 
 # # Install bundler
